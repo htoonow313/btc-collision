@@ -1,0 +1,90 @@
+# ==========================================================
+# HPC Bitcoin Collision Research Framework - 工业级配置文件 (研究与学习目的)
+# 配置文件设计哲学：
+# 1. 静态参数（路径、阈值）存放在文件。
+# 2. 敏感参数（AK/SK）通过环境变量获取，文件仅配置变量名。
+# 3. 调试参数（固定熵、模式切换）支持快速热切换。
+# ==========================================================
+
+[system]
+gpu_id = 0               # 指定运行的 GPU 设备 ID
+mode = 1                 # 运行模式: 0=Benchmark(不加载余额), 1=Production(生产)
+batch_size = 100          # GPU Kernel 显存内一次跑多少 (Mini-Batch)
+assignment_size = 800    # 从 StateEngine 领多少 (Big-Batch)
+batch_interval_ms = 0   # 每跑完 100万，休息 50ms (防显卡过热/卡顿)
+# batch_size = 1000000        # GPU 显存内一次跑多少 (Mini-Batch)
+# assignment_size = 100000000 # 从 StateEngine 领多少 (Big-Batch)
+# batch_interval_ms = 50      # 每跑完 100万，休息 50ms (防显卡过热/卡顿)
+log_dir = "../running/logs"
+log_level = "debug"
+
+[entropy]
+# 熵生成模式: 0=固定熵(调试), 1=本地随机熵(池化), 2=网络随机熵(池化)
+mode = 1
+
+# 固定熵起始点 (仅在 mode=0 时有效)，由 btc_helper 工具生成或手动指定
+fixed_start = "e5966193c6447c5d8702007da25e200700aea67a5388e2ea877528f185cd7075"
+
+# 网络随机数来源 API (mode=2 时使用)
+network_url = "https://www.random.org/cgi-bin/randbyte?nbytes=32&format=h"
+
+# 助记词长度生成的权重比例 (总和建议 100.0)
+# 格式: "单词数" = 权重
+[entropy.ratios]
+"12" = 25.0   # 40% 概率生成 12 词助记词 (128位熵)
+"18" = 25.0   # 10% 概率生成 18 词助记词 (192位熵)
+"21" = 25.0   # 10% 概率生成 21 词助记词 (224位熵)
+"24" = 25.0   # 40% 概率生成 24 词助记词 (256位熵)
+# "24" = 100.0   # 40% 概率生成 24 词助记词 (256位熵)
+
+[data]
+# 余额数据加载配置
+balance_path = "../running/data/balance.json"  # 本地二进制余额库路径
+bloom_path = "../running/data/bloom.dat"      # 布隆过滤器序列化缓存路径 (加快启动)
+
+# 余额过滤阈值 (单位: 聪 Satoshis)
+# 只有余额大于此值的地址才会被加载进布隆过滤器进行碰撞
+# 1 BTC = 100,000,000 sats
+min_balance = 1 
+
+# OSS 自动同步开关
+auto_download = true           # 如果本地 balance_path 不存在，是否尝试从 OSS 下载
+oss_balance_key = "latest_utxo/balance.bin" # 在 OSS Bucket 里的文件名
+
+[state]
+# 进度状态记录
+local_db_path = "../running/data/btc_state.db" # 本地 RocksDB 路径 (记录已碰撞区间)
+
+# 自动同步频率配置 (秒)
+rocksdb_interval = 600         # 每 10 分钟写入一次 RocksDB
+oss_interval = 3600            # 每 1 小时上传一次 OSS 状态包
+
+[oss]
+enabled = true
+endpoint = "oss-cn-guangzhou.aliyuncs.com" # 阿里云 OSS 接入点
+bucket = "BUCKET"                 # 桶名称
+prefix = "PREFIX"                       # 状态文件在 OSS 上的目录前缀
+
+# [Req 5] 环境变量名配置：程序将从这些环境变量中读取真实的 AK/SK
+env_ak = "BTC_OSS_AK"
+env_sk = "BTC_OSS_SK"
+
+[wechat]
+# [Req 6] 微信通知系统 (基于企业微信自建应用)
+# enabled = true
+enabled = false
+corp_id = "CORPID" # 企业 ID
+
+# 通道 A: 状态汇报 (普通优先级)
+[wechat.status_app]
+agent_id = 1
+secret = "SECRET1"
+# to_user = "MyUserID" # 接收成员，多个用 | 分隔
+to_user = "@all" # 接收成员，多个用 | 分隔
+
+# 通道 B: 碰撞报警 (极高优先级，建议手机开启强提醒)
+[wechat.alert_app]
+agent_id = 2
+secret = "SECRET2"
+# to_user = "MyUserID" # 建议只发给管理员
+to_user = "@all" # 接收成员，多个用 | 分隔

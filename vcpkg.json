@@ -1,0 +1,40 @@
+{
+  "name": "btc-collision",
+  "version-string": "1.0.0",
+  "description": "High Performance Bitcoin Collision Research Framework",
+  "dependencies": [
+    {
+      "name": "rocksdb",
+      "platform": "windows",
+      "features": ["lz4", "zlib"]
+    },
+    {
+      "name": "rocksdb",
+      "platform": "!windows",
+      "features": ["lz4", "snappy", "zlib"]
+    },
+    "leveldb",
+    "nlohmann-json",
+    "cli11",
+    "openssl",
+    "fmt",
+    "spdlog",
+    "gtest",
+    "tomlplusplus",
+    {
+      "name": "curl",
+      "features": ["ssl"]
+    },
+    {
+      "name": "aws-sdk-cpp",
+      "features": ["s3"],
+      "default-features": false
+    },
+    {
+      "name": "imgui",
+      "platform": "windows",
+      "features": ["dx11-binding", "win32-binding", "docking-experimental"]
+    }
+  ],
+  "builtin-baseline": "389d14fa0e0692f36967e9eb5499e909317644d5"
+}

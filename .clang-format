@@ -1,0 +1,47 @@
+---
+# 基于 Google 的 C++ 风格 (非常适合 CUDA，行宽适中)
+BasedOnStyle: Google
+
+# 缩进宽度 (通常 CUDA/C++ 用 4 空格，Google 默认是 2，这里改为 4)
+IndentWidth: 4
+TabWidth: 4
+
+# 指针和引用的对齐方式 (Left: int* a, Right: int *a)
+PointerAlignment: Left
+
+# 自动为 if/else/for/while 添加大括号 (需要 Clang-format 15+)
+InsertBraces: true
+
+# 允许短的 if 语句在一行 (可选)
+AllowShortIfStatementsOnASingleLine: false
+
+AllowShortBlocksOnASingleLine: false
+
+AccessModifierOffset: -4
+
+# 禁止重排注释，或者放宽注释的行宽限制
+ReflowComments: false
+
+# Cpp11BracedListStyle: true  # 保持 true，默认紧凑。无效
+
+# 禁止将函数（含构造/析构函数）合并为一行
+# 设置为 None 会强制所有函数体换行
+AllowShortFunctionsOnASingleLine: None
+
+# 4空格缩进，Google默认是2空格
+ConstructorInitializerIndentWidth: 4
+
+# 禁止将 Lambda 表达式合并为一行
+AllowShortLambdasOnASingleLine: None
+
+# Lambda 内部的缩进风格（Signature 保证了 body 相对定义处缩进）
+LambdaBodyIndentation: Signature
+
+# 针对 CUDA 的特殊处理 (Clang-Format 原生支持 CUDA 关键字)
+# 确保它认识 __global__, __device__ 等
+Language: Cpp
+Standard: Auto
+
+# 列宽限制 (超过这个长度自动换行)
+ColumnLimit: 120
+...

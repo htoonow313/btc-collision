@@ -1,0 +1,27 @@
+{
+    "version": 3,
+    "configurePresets": [
+        {
+            "name": "default",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+                "VCPKG_MANIFEST_DIR": "${sourceDir}/"
+            }
+        },
+        {
+            "name": "vs",
+            "displayName": "Visual Studio 2022 v143",
+            "description": "使用 VS 2022 生成器和 v143 工具集",
+            "inherits": "default",
+            "generator": "Visual Studio 17 2022",
+            "toolset": "v143",
+            "architecture": "x64",
+            "cacheVariables": {
+                "VCPKG_TARGET_TRIPLET": "x64-windows-static-md",
+                "VCPKG_TARGET_TRIPLET_BACKUP1": "x64-windows",
+                "VCPKG_TARGET_TRIPLET_BACKUP2": "x64-windows-static - 强制静态链接"
+            }
+        }
+    ]
+}

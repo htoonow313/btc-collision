@@ -1,0 +1,84 @@
+# =========================
+# 1. 编译构建产物 (Build Artifacts)
+# =========================
+# 常见的构建目录名
+build/
+build_*/
+out/
+bin/
+lib/
+
+# 具体的二进制文件 (以防万一在源码目录生成)
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+
+# macOS 调试符号文件夹
+*.dSYM/
+
+# =========================
+# 2. CMake 生成的临时文件
+# =========================
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+*.cmake
+!CMakeLists.txt
+!vcpkg.cmake
+
+# =========================
+# 3. VS Code 配置 (按需调整)
+# =========================
+.vscode/*
+
+# !保留团队共享的配置 (建议保留以下几个，去掉前面的 #)
+!.vscode/extensions.json
+!.vscode/launch.json
+# !.vscode/tasks.json
+# !.vscode/c_cpp_properties.json
+
+# 忽略本地用户特定的设置 (通常包含绝对路径，不应提交)
+.vscode/settings.json
+.vscode/cmake-kits.json
+.vscode/cmake-variants.json
+
+# C++ IntelliSense 缓存
+.vscode/ipch/
+
+# =========================
+# 4. vcpkg 包管理
+# =========================
+# Manifest 模式下的自动安装目录 (非常重要)
+vcpkg_installed/
+
+# 如果你把 vcpkg 源码也放在项目里 (不推荐，但以防万一)
+vcpkg/downloads/
+vcpkg/installed/
+vcpkg/packages/
+vcpkg/buildtrees/
+
+# =========================
+# 5. 系统文件 (macOS)
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+
+# =========================
+# 6. 日志
+# =========================
+logs
+
+# 代码导出
+project_context.md
+
+# 运行日志
+running
